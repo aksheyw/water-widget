@@ -1,0 +1,5 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/round" android:clipToOutline="true">
+  <FrameLayout android:id="@+id/scene" android:importantForAccessibility="yes" android:layout_width="match_parent" android:layout_height="match_parent"/>
+  <ImageButton android:id="@+id/undo" android:layout_width="44dp" android:layout_height="44dp" android:layout_gravity="bottom|start" android:layout_marginStart="64dp" android:layout_marginBottom="12dp" android:background="@drawable/undo_bg" android:src="@drawable/ic_undo" android:contentDescription="Undo"/>
+  <ImageButton android:id="@+id/plus" android:layout_width="44dp" android:layout_height="44dp" android:layout_gravity="bottom|start" android:layout_marginStart="12dp" android:layout_marginBottom="12dp" android:background="@drawable/plus_bg" android:src="@drawable/ic_plus" android:contentDescription="Add a bottle"/>
+</FrameLayout>

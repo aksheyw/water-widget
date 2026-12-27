@@ -1,10 +1,15 @@
 # Changelog
 
+## Code (2026-12-28)
+- The Android app 1.0 (`app/`) and the widget for the Claude app (`widget/`).
+
+## Pictures
+
 Picture addresses are never reused. New art goes in a new `v` folder, so a widget that already points at an old one keeps working.
 
-## v2 (2026-12-28)
+### v2 (2026-12-28)
 - Two extra cuts of every scene, `m` (squarish) and `x` (extra wide), and a taller `s`. In-between widget sizes used to crop the words, so "Core" lost its first letter.
 - `w` shows the same scenes as v1, saved again.
 
-## v1 (2026-12-27)
+### v1 (2026-12-27)
 - First release: three designs, four states each, in a wide and a square cut.

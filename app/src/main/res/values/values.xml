@@ -1,0 +1,5 @@
+<resources>
+  <string name="about">Three bottles of water a day, as a reactor core, three lives or a jump to warp.</string>
+  <style name="App" parent="@android:style/Theme.DeviceDefault.NoActionBar"><item name="android:windowBackground">@color/bg</item><item name="android:statusBarColor">@color/bg</item><item name="android:navigationBarColor">@color/bg</item><item name="android:windowLightStatusBar">false</item></style>
+  <color name="bg">#0B0C10</color><color name="box">#1A1E28</color><color name="ink">#FFFFFF</color><color name="soft">#B9C0CE</color><color name="mint">#C8FFF2</color><color name="deep">#06252B</color>
+</resources>

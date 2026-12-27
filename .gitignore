@@ -5,3 +5,5 @@
 *.jks
 *.keystore
 local.properties
+# What the build makes
+app/out/
