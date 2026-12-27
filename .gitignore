@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+# Android build output and signing keys never belong here
+*.apk
+*.jks
+*.keystore
+local.properties
