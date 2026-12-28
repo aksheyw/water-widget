@@ -1,4 +1,4 @@
-// Bottles: 3 bottles of water a day, told by one of three 3D scenes: a reactor core, three pixel hearts or a jump to warp. The picture is the gauge.
+// Bottles: 3 bottles of water a day, told by one of ten 3D scenes, from a reactor core to a boss fight. The picture is the gauge.
 const M = Modifier, P = ColorProvider, { Normal, SemiBold, Bold } = FontWeight, middle = Alignment.CenterVertically, center = Alignment.Center;
 const GOAL = 3, FILES = "https://raw.githubusercontent.com/aksheyw/water-widget/main/v2/";
 const same = c => P(c, c);   // the scenes are dark by day and by night
@@ -6,6 +6,13 @@ const LOOKS = {
   "Core": { file: "core", ground: same("#071013"), box: same("#13232A"), on: same("#25C8F0"), off: same("#2A3B44"), ink: same("#FFFFFF"), soft: same("#B9D3DB"), pill: same("#C8FFF2"), onPill: same("#06252B"), words: ["Core critical", "Core unstable", "Core holding", "Core stable"], start: true },
   "Three lives": { file: "hp", ground: same("#1B1036"), box: same("#2B1B55"), on: same("#FF3B58"), off: same("#4A3C86"), ink: same("#FFFFFF"), soft: same("#CFC4F2"), pill: same("#FFFFFF"), onPill: same("#2A1052"), words: ["Game over?", "Low HP", "Healing", "Full HP"] },
   "Warp": { file: "warp", ground: same("#08090D"), box: same("#1A1E28"), on: same("#7CC0FF"), off: same("#343A48"), ink: same("#FFFFFF"), soft: same("#C3CBDA"), pill: same("#FFFFFF"), onPill: same("#0B1020"), words: ["Adrift", "Warp 1", "Warp 2", "Warp 3"] },
+  "High tide": { file: "tide", ground: same("#0B1A26"), box: same("#122C3B"), on: same("#3CC8E6"), off: same("#2B4656"), ink: same("#FFFFFF"), soft: same("#BCD9E4"), pill: same("#D6F6FF"), onPill: same("#06283A"), words: ["Low tide", "Rising", "Nearly in", "High tide"], start: true },
+  "Three glasses": { file: "ice", ground: same("#0C3A52"), box: same("#114C6A"), on: same("#7FDCF2"), off: same("#2E6C8A"), ink: same("#FFFFFF"), soft: same("#C8E8F4"), pill: same("#FFFFFF"), onPill: same("#0B3A55"), words: ["Thirsty?", "Better", "Nearly", "Ahh"], start: true },
+  "Terraform": { file: "terra", ground: same("#05070C"), box: same("#171D27"), on: same("#5CCB5F"), off: same("#333B49"), ink: same("#FFFFFF"), soft: same("#C2CCDA"), pill: same("#D4FFE6"), onPill: same("#08301C"), words: ["Dust world", "First rain", "Rising seas", "Living world"], start: true },
+  "Liftoff": { file: "lift", ground: same("#170F2C"), box: same("#2A1D49"), on: same("#22D6FF"), off: same("#46386B"), ink: same("#FFFFFF"), soft: same("#D3C6EE"), pill: same("#FFFFFF"), onPill: same("#241243"), words: ["Three to go", "Two to go", "One to go", "Lift off"], start: true },
+  "Boss fight": { file: "boss", ground: same("#0C1226"), box: same("#19223F"), on: same("#3B9DFF"), off: same("#38435F"), ink: same("#FFFFFF"), soft: same("#C4CEE6"), pill: same("#FFFFFF"), onPill: same("#101A38"), words: ["Boss at 100%", "Boss at 67%", "Boss at 33%", "You win"] },
+  "Insert water": { file: "arcade", ground: same("#0C0722"), box: same("#1C1340"), on: same("#19C8FF"), off: same("#40336E"), ink: same("#FFFFFF"), soft: same("#CBC0EE"), pill: same("#FFFFFF"), onPill: same("#1A0E3F"), words: ["Insert water", "1 up", "Combo x2", "High score"] },
+  "Golden hour": { file: "sunset", ground: same("#190D3C"), box: same("#2C1B5C"), on: same("#FF8A5C"), off: same("#4B3A7E"), ink: same("#FFFFFF"), soft: same("#DCCBF2"), pill: same("#FFF0C8"), onPill: same("#3A1240"), words: ["Dry spell", "Sun's up", "Golden hour", "Total glow"], start: true },
 };
 const NAMES = Object.keys(LOOKS), MIX = "New one each day";
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([k, s]) => [k, s.default]));

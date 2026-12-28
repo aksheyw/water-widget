@@ -39,20 +39,30 @@ public class Main extends Activity {
     col.addView(text(id != 0 ? "Edit widget" : "Three Bottles", 32, R.color.ink, true));
     col.addView(text("Choose a design", 16, R.color.soft, false), at(full, wrap, 4));
     int n = Math.min(Water.GOAL, Water.on(this, LocalDate.now()));
-    for (int i = 0; i < 3; i++) {
+    int high = Math.round((getResources().getDisplayMetrics().widthPixels - px(52)) / 2 / 1.585f); // the shape of the pictures, so that no word is cut
+    LinearLayout row = null;
+    for (int i = 0, k = 0; i < Water.FILES.length; i++) {
+      if (i == Water.MIX) continue;
       final int pick = i;
+      if (k % 2 == 0) { row = new LinearLayout(this); col.addView(row, at(full, wrap, 16)); }
+      LinearLayout cell = new LinearLayout(this);
+      cell.setOrientation(LinearLayout.VERTICAL);
       FrameLayout card = new FrameLayout(this);
       ImageView pic = new ImageView(this);
-      pic.setImageResource(Water.res(this, "drawable", Water.FILES[i] + "_w3"));
+      pic.setImageResource(Water.res(this, "drawable", Water.FILES[i] + "_w2"));
       pic.setScaleType(ImageView.ScaleType.CENTER_CROP);
-      card.addView(pic, new FrameLayout.LayoutParams(full, px(170)));
-      card.setBackground(box(0xFF1A1E28, 24, 0));
+      card.addView(pic, new FrameLayout.LayoutParams(full, full));
+      card.setBackground(box(0xFF1A1E28, 18, 0));
       card.setClipToOutline(true);
-      card.setForeground(box(0, 24, now == i ? 0xFFC8FFF2 : 0));
-      col.addView(card, at(full, px(170), 16));
-      col.addView(text((now == i ? "✓ " : "") + Water.NAMES[i], 17, R.color.ink, true), at(full, wrap, 8));
-      card.setContentDescription(Water.NAMES[i] + (now == i ? ", chosen" : ""));
-      card.setOnClickListener(v -> choose(pick));
+      card.setForeground(box(0, 18, now == i ? 0xFFC8FFF2 : 0));
+      cell.addView(card, at(full, high, 0));
+      cell.addView(text((now == i ? "✓ " : "") + Water.NAMES[i], 16, R.color.ink, true), at(full, wrap, 6));
+      cell.setContentDescription(Water.NAMES[i] + (now == i ? ", chosen" : ""));
+      cell.setOnClickListener(v -> choose(pick));
+      LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, wrap, 1);
+      if (k % 2 == 1) half.leftMargin = px(12);
+      row.addView(cell, half);
+      k++;
     }
     col.addView(line((now == Water.MIX ? "✓ " : "") + "New one each day", now == Water.MIX, v -> choose(Water.MIX)), at(full, px(56), 20));
     Switch s = new Switch(this);

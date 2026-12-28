@@ -1,6 +1,10 @@
 # Changelog
 
-## Code (2026-12-28)
+## Seven new designs (2026-12-28)
+- High tide, Three glasses, Terraform, Liftoff, Boss fight, Insert water and Golden hour, in the Android app 2.0, the Claude widget and `v2/`. The pictures that were already in `v2/` haven't changed.
+- The app's design picker is now a two-column grid.
+
+## First code (2026-12-28)
 - The Android app 1.0 (`app/`) and the widget for the Claude app (`widget/`).
 
 ## Pictures

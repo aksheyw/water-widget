@@ -15,15 +15,21 @@ import java.util.*;
 /** The widget: one count a day, shown by the scene that each copy has chosen. */
 public class Water extends AppWidgetProvider {
   static final int GOAL = 3, STEP_MS = 1150;
-  static final String[] FILES = {"core", "hp", "warp"}, NAMES = {"Core", "Three lives", "Warp"};
-  static final String[][] SAYS = {{"Core critical", "Core unstable", "Core holding", "Core stable"}, {"Game over?", "Low HP", "Healing", "Full HP"}, {"Adrift", "Warp 1", "Warp 2", "Warp 3"}};
+  /** Place 3 stands for "New one each day": copies that are already on a Home screen have it saved. */
   static final int MIX = 3;
+  static final String[] FILES = {"core", "hp", "warp", null, "tide", "ice", "terra", "lift", "boss", "arcade", "sunset"};
+  static final String[] NAMES = {"Core", "Three lives", "Warp", null, "High tide", "Three glasses", "Terraform", "Liftoff", "Boss fight", "Insert water", "Golden hour"};
+  /** The scenes with their words at the left have the buttons there too, on the wide cuts. */
+  static final boolean[] LEAD = {true, false, false, false, true, true, true, true, false, false, true};
+  static final String[][] SAYS = {{"Core critical", "Core unstable", "Core holding", "Core stable"}, {"Game over?", "Low HP", "Healing", "Full HP"}, {"Adrift", "Warp 1", "Warp 2", "Warp 3"}, null,
+    {"Low tide", "Rising", "Nearly in", "High tide"}, {"Thirsty?", "Better", "Nearly", "Ahh"}, {"Dust world", "First rain", "Rising seas", "Living world"}, {"Three to go", "Two to go", "One to go", "Lift off"},
+    {"Boss at 100%", "Boss at 67%", "Boss at 33%", "You win"}, {"Insert water", "1 up", "Combo x2", "High score"}, {"Dry spell", "Sun's up", "Golden hour", "Total glow"}};
 
   static SharedPreferences store(Context c) { return c.getSharedPreferences("water", Context.MODE_PRIVATE); }
   static String key(LocalDate day) { return "day." + day; }
   static int on(Context c, LocalDate day) { return store(c).getInt(key(day), 0); }
   static int choice(Context c, int id) { return store(c).getInt("design." + id, store(c).getInt("design", 0)); }
-  static int design(Context c, int id) { int d = choice(c, id); return d == MIX ? (int) (LocalDate.now().toEpochDay() % 3) : d; }
+  static int design(Context c, int id) { int d = choice(c, id); if (d != MIX && d >= 0 && d < FILES.length) return d; int k = (int) (LocalDate.now().toEpochDay() % (FILES.length - 1)); return k < MIX ? k : k + 1; }
   static boolean moving(Context c) { return store(c).getBoolean("moving", true); }
 
   static int res(Context c, String kind, String name) { return c.getResources().getIdentifier(name, kind, c.getPackageName()); }
@@ -32,7 +38,7 @@ public class Water extends AppWidgetProvider {
   static RemoteViews view(Context c, int id, float shape, int from, int n) {
     int d = design(c, id);
     String size = shape >= 2 ? "x" : shape >= 1.5f ? "w" : shape >= .97f ? "m" : "s"; // each cut keeps the words and the tanks whole
-    boolean lead = d == 0 && !size.equals("s");
+    boolean lead = LEAD[d] && !size.equals("s");
     String cut = FILES[d] + "_" + size;
     RemoteViews v = new RemoteViews(c.getPackageName(), lead ? R.layout.shell_start : R.layout.shell);
     int scene = from >= 0 ? res(c, "layout", cut + "_go" + n) : moving(c) ? res(c, "layout", cut + "_idle" + n) : 0;

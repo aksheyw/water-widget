@@ -2,12 +2,12 @@
 
 # 💧 Three Bottles: a water widget that looks like a game
 
-### Drink three bottles a day. Fill a reactor, win back three lives, or jump to warp.
+### Drink three bottles a day. Beat the boss, launch the rocket, or bring a dead planet to life.
 
-![designs](https://img.shields.io/badge/designs-3-D97757) ![pictures](https://img.shields.io/badge/pictures-48-0E9384) ![platform](https://img.shields.io/badge/platform-Android%2012%2B-3DDC84) ![rendered in](https://img.shields.io/badge/rendered%20in-Blender-1B2A4A) ![license](https://img.shields.io/badge/license-MIT-green)
+![designs](https://img.shields.io/badge/designs-10-D97757) ![pictures](https://img.shields.io/badge/pictures-160-0E9384) ![platform](https://img.shields.io/badge/platform-Android%2012%2B-3DDC84) ![rendered in](https://img.shields.io/badge/rendered%20in-Blender-1B2A4A) ![license](https://img.shields.io/badge/license-MIT-green)
 
 <img src="docs/demo.webp" width="100%"
-     alt="The three designs side by side, each going from zero to three bottles. Core: three reactor tanks fill with blue coolant one by one while the room turns from red to orange to blue to green. Three lives: three pixel hearts fill from the bottom up, from GAME OVER? to FULL HP!. Warp: the stars outside a starship window stretch into streaks, from Adrift to Warp 3.">
+     alt="Six of the ten designs side by side, each going from zero to three bottles. Boss fight: the word THIRST, built of red blocks, bursts into blue cubes two letters at a time until YOU WIN! appears. Terraform: a dusty planet gets lakes, then seas, then green land. Liftoff: a 3, 2, 1 countdown and a rocket launch. Core: three reactor tanks fill with blue coolant. High tide: a boat rises in a glass tank of sea. Three lives: three pixel hearts fill up.">
 
 </div>
 
@@ -17,18 +17,25 @@ A widget is the small live panel you put on your phone's home screen. This one c
 
 ## Why I built it
 
-The first designs I looked at were too boring to put on a home screen. I wanted one worth looking at, so I took the ideas from sci-fi and games and made the scene itself the count. An empty tank or a dark heart is a bottle you still have to drink.
+The first designs I looked at were too boring to put on a home screen. I wanted one worth looking at, so I took the ideas from sci-fi, games and water itself, and made the scene the count. An empty tank or a dark heart is a bottle you still have to drink.
 
-## The three designs
+## The ten designs
 
 | Design | 0 of 3 | 1 of 3 | 2 of 3 | 3 of 3 |
 |---|---|---|---|---|
 | **Core** | Core critical | Core unstable | Core holding | Core stable |
 | **Three lives** | Game over? | Low HP | Healing | Full HP! |
 | **Warp** | Adrift | Warp 1 | Warp 2 | Warp 3 |
+| **High tide** | Low tide | Rising | Nearly in | High tide |
+| **Three glasses** | Thirsty? | Better. | Nearly. | Ahh. |
+| **Terraform** | Dust world | First rain | Rising seas | Living world |
+| **Liftoff** | 3 | 2 | 1 | Lift off |
+| **Boss fight** | THIRST, 100% | IRST, 67% | ST, 33% | YOU WIN! |
+| **Insert water** | Insert water | 1UP! | Combo x2 | High score |
+| **Golden hour** | Dry spell | Sun's up | Golden hour | Total glow |
 
 <img src="docs/every-scene.jpg" width="100%"
-     alt="A grid of all twelve scenes. Each row is one design, Core, Three lives and Warp, and each column is one count, from 0 of 3 to 3 of 3.">
+     alt="A grid of all forty scenes. Each row is one of the ten designs and each column is one count, from 0 of 3 to 3 of 3.">
 
 Every scene is an original design. None of them copies a real game, film or show.
 
@@ -38,7 +45,7 @@ Both versions are for Android. Each keeps its own count, so pick one.
 
 | Version | What you get | What you need |
 |---|---|---|
-| **[Android app](app/)** | The scenes move: tanks fill, hearts heal, the ship jumps. | Android 12 or later, and a computer to build it |
+| **[Android app](app/)** | The scenes move: letters burst, seas rise, the rocket launches. | Android 12 or later, and a computer to build it |
 | **[Claude widget](widget/)** | Still scenes that change with each tap, plus your week on the larger sizes. | The Claude app on Android, on a plan that can make widgets |
 
 In both, you pick a design or let it change every day. The count starts again at midnight.
@@ -64,7 +71,7 @@ The first run also makes `own.jks`, your signing key. Keep it, because Android o
 
 The app never goes online. Its one permission lets it redraw the widget after a restart. Your count stays in the app's own storage, which Android may include in your phone's backup.
 
-**Tested so far** on a simulated Android 14 phone: adding the widget, plus, undo, changing the design and the midnight reset. The simulator was too slow to judge how smooth the animation is.
+**Tested so far** on a simulated Android 14 phone: adding the widget, plus, undo, changing the design, the midnight reset and updating from 1.0 to 2.0. The simulator was too slow to judge how smooth the animation is.
 
 </details>
 
@@ -87,7 +94,7 @@ Every picture has a fixed address:
 https://raw.githubusercontent.com/aksheyw/water-widget/main/v2/<design>-<cut><count>.jpg
 ```
 
-- `<design>` is `core`, `hp` (Three lives) or `warp`.
+- `<design>` is `core`, `hp` (Three lives), `warp`, `tide`, `ice` (Three glasses), `terra`, `lift`, `boss`, `arcade` (Insert water) or `sunset` (Golden hour).
 - `<cut>` is the shape: `s`, `m`, `w` or `x`.
 - `<count>` is `0` to `3`.
 
@@ -135,7 +142,7 @@ Center the picture and let it fill the widget. The wall and floor run past the e
 |---|---|
 | `app/` | The Android app: Java, layouts and animation frames, with no libraries |
 | `widget/` | The widget for the Claude app |
-| `v2/` | The 48 current pictures: 3 designs × 4 counts × 4 cuts |
+| `v2/` | The 160 current pictures: 10 designs × 4 counts × 4 cuts |
 | `v1/` | The first 24 pictures. Kept so that any widget still pointing at them keeps working. |
 | `docs/` | The pictures on this page |
 
