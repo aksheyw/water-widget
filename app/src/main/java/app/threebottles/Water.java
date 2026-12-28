@@ -17,13 +17,14 @@ public class Water extends AppWidgetProvider {
   static final int GOAL = 3, STEP_MS = 1150;
   /** Place 3 stands for "New one each day": copies that are already on a Home screen have it saved. */
   static final int MIX = 3;
-  static final String[] FILES = {"core", "hp", "warp", null, "tide", "ice", "terra", "lift", "boss", "arcade", "sunset"};
-  static final String[] NAMES = {"Core", "Three lives", "Warp", null, "High tide", "Three glasses", "Terraform", "Liftoff", "Boss fight", "Insert water", "Golden hour"};
+  static final String[] FILES = {"core", "hp", "warp", null, "tide", "ice", "terra", "lift", "boss", "arcade", "sunset", "egg", "tale", "brew", "orb", "case"};
+  static final String[] NAMES = {"Core", "Three lives", "Warp", null, "High tide", "Three glasses", "Terraform", "Liftoff", "Boss fight", "Insert water", "Golden hour", "Dragon egg", "Living book", "Potion shelf", "Crystal ball", "Locked case"};
   /** The scenes with their words at the left have the buttons there too, on the wide cuts. */
-  static final boolean[] LEAD = {true, false, false, false, true, true, true, true, false, false, true};
+  static final boolean[] LEAD = {true, false, false, false, true, true, true, true, false, false, true, true, true, true, true, true};
   static final String[][] SAYS = {{"Core critical", "Core unstable", "Core holding", "Core stable"}, {"Game over?", "Low HP", "Healing", "Full HP"}, {"Adrift", "Warp 1", "Warp 2", "Warp 3"}, null,
     {"Low tide", "Rising", "Nearly in", "High tide"}, {"Thirsty?", "Better", "Nearly", "Ahh"}, {"Dust world", "First rain", "Rising seas", "Living world"}, {"Three to go", "Two to go", "One to go", "Lift off"},
-    {"Boss at 100%", "Boss at 67%", "Boss at 33%", "You win"}, {"Insert water", "1 up", "Combo x2", "High score"}, {"Dry spell", "Sun's up", "Golden hour", "Total glow"}};
+    {"Boss at 100%", "Boss at 67%", "Boss at 33%", "You win"}, {"Insert water", "1 up", "Combo x2", "High score"}, {"Dry spell", "Sun's up", "Golden hour", "Total glow"},
+    {"Cold egg", "First crack", "Who's there?", "Hello you"}, {"Closed book", "Page one", "Plot twist", "Happy ending"}, {"Empty shelf", "First brew", "Double dose", "Full power"}, {"Thirst ahead", "Mist lifts", "Nearly clear", "Bright future"}, {"Under cover", "One cracked", "Two cracked", "Case open"}};
 
   static SharedPreferences store(Context c) { return c.getSharedPreferences("water", Context.MODE_PRIVATE); }
   static String key(LocalDate day) { return "day." + day; }

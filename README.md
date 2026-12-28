@@ -2,12 +2,12 @@
 
 # 💧 Three Bottles: a water widget that looks like a game
 
-### Drink three bottles a day. Beat the boss, launch the rocket, or bring a dead planet to life.
+### Drink three bottles a day. Hatch a dragon, beat the boss, or bring a dead planet to life.
 
-![designs](https://img.shields.io/badge/designs-10-D97757) ![pictures](https://img.shields.io/badge/pictures-160-0E9384) ![platform](https://img.shields.io/badge/platform-Android%2012%2B-3DDC84) ![rendered in](https://img.shields.io/badge/rendered%20in-Blender-1B2A4A) ![license](https://img.shields.io/badge/license-MIT-green)
+![designs](https://img.shields.io/badge/designs-15-D97757) ![pictures](https://img.shields.io/badge/pictures-240-0E9384) ![platform](https://img.shields.io/badge/platform-Android%2012%2B-3DDC84) ![rendered in](https://img.shields.io/badge/rendered%20in-Blender-1B2A4A) ![license](https://img.shields.io/badge/license-MIT-green)
 
 <img src="docs/demo.webp" width="100%"
-     alt="Six of the ten designs side by side, each going from zero to three bottles. Boss fight: the word THIRST, built of red blocks, bursts into blue cubes two letters at a time until YOU WIN! appears. Terraform: a dusty planet gets lakes, then seas, then green land. Liftoff: a 3, 2, 1 countdown and a rocket launch. Core: three reactor tanks fill with blue coolant. High tide: a boat rises in a glass tank of sea. Three lives: three pixel hearts fill up.">
+     alt="Six of the fifteen designs side by side, each going from zero to three bottles. Dragon egg: an egg cracks, its shell bursts, and a small green dragon spreads its red wings. Boss fight: the word THIRST, built of red blocks, bursts into blue cubes until YOU WIN! appears. Living book: water spills from an open book and a whale leaps out. Liftoff: a 3, 2, 1 countdown and a rocket launch. Potion shelf: three bottles fill with glowing potions. Locked case: three number wheels turn and a case opens on three bottles of water.">
 
 </div>
 
@@ -19,7 +19,7 @@ A widget is the small live panel you put on your phone's home screen. This one c
 
 The first designs I looked at were too boring to put on a home screen. I wanted one worth looking at, so I took the ideas from sci-fi, games and water itself, and made the scene the count. An empty tank or a dark heart is a bottle you still have to drink.
 
-## The ten designs
+## The fifteen designs
 
 | Design | 0 of 3 | 1 of 3 | 2 of 3 | 3 of 3 |
 |---|---|---|---|---|
@@ -33,9 +33,14 @@ The first designs I looked at were too boring to put on a home screen. I wanted 
 | **Boss fight** | THIRST, 100% | IRST, 67% | ST, 33% | YOU WIN! |
 | **Insert water** | Insert water | 1UP! | Combo x2 | High score |
 | **Golden hour** | Dry spell | Sun's up | Golden hour | Total glow |
+| **Dragon egg** | Cold egg | First crack | Who's there? | Hello you |
+| **Living book** | Closed book | Page one | Plot twist | Happy ending |
+| **Potion shelf** | Empty shelf | First brew | Double dose | Full power |
+| **Crystal ball** | Thirst ahead | Mist lifts | Nearly clear | Bright future |
+| **Locked case** | Under cover | One cracked | Two cracked | Case open |
 
 <img src="docs/every-scene.jpg" width="100%"
-     alt="A grid of all forty scenes. Each row is one of the ten designs and each column is one count, from 0 of 3 to 3 of 3.">
+     alt="A grid of all sixty scenes. Each row is one of the fifteen designs and each column is one count, from 0 of 3 to 3 of 3.">
 
 Every scene is an original design. None of them copies a real game, film or show.
 
@@ -94,7 +99,7 @@ Every picture has a fixed address:
 https://raw.githubusercontent.com/aksheyw/water-widget/main/v2/<design>-<cut><count>.jpg
 ```
 
-- `<design>` is `core`, `hp` (Three lives), `warp`, `tide`, `ice` (Three glasses), `terra`, `lift`, `boss`, `arcade` (Insert water) or `sunset` (Golden hour).
+- `<design>` is `core`, `hp` (Three lives), `warp`, `tide`, `ice` (Three glasses), `terra`, `lift`, `boss`, `arcade` (Insert water), `sunset` (Golden hour), `egg` (Dragon egg), `tale` (Living book), `brew` (Potion shelf), `orb` (Crystal ball) or `case` (Locked case).
 - `<cut>` is the shape: `s`, `m`, `w` or `x`.
 - `<count>` is `0` to `3`.
 
@@ -142,7 +147,7 @@ Center the picture and let it fill the widget. The wall and floor run past the e
 |---|---|
 | `app/` | The Android app: Java, layouts and animation frames, with no libraries |
 | `widget/` | The widget for the Claude app |
-| `v2/` | The 160 current pictures: 10 designs × 4 counts × 4 cuts |
+| `v2/` | The 240 current pictures: 15 designs × 4 counts × 4 cuts |
 | `v1/` | The first 24 pictures. Kept so that any widget still pointing at them keeps working. |
 | `docs/` | The pictures on this page |
 

@@ -34,7 +34,7 @@ fi
 sed 's/<manifest /<manifest package="app.threebottles" /' src/main/AndroidManifest.xml > "$out/AndroidManifest.xml"
 "$tools/aapt2" link -o "$out/base.apk" -I "$jar" --manifest "$out/AndroidManifest.xml" --java "$out/gen" \
   --min-sdk-version 31 --target-sdk-version 35 \
-  --version-code "${VERSION_CODE:-6}" --version-name "${VERSION_NAME:-2.0.1}" -0 webp "$out/res.zip"
+  --version-code "${VERSION_CODE:-7}" --version-name "${VERSION_NAME:-3.0}" -0 webp "$out/res.zip"
 
 # Code
 find src/main/java "$out/gen" -name '*.java' > "$out/sources.txt"

@@ -1,5 +1,8 @@
 # Changelog
 
+## Five more designs (2026-12-28)
+- Dragon egg, Living book, Potion shelf, Crystal ball and Locked case, in the Android app 3.0, the Claude widget and `v2/`. The pictures that were already in `v2/` haven't changed.
+
 ## App 2.0.1 (2026-12-28)
 - After midnight the widget now shows the new day within about 10 minutes; Android could hold the old picture for up to an hour. It also refreshes every three hours as a backup.
 - Stars no longer flicker to black in Golden hour, Terraform and Liftoff.

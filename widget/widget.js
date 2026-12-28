@@ -1,4 +1,4 @@
-// Bottles: 3 bottles of water a day, told by one of ten 3D scenes, from a reactor core to a boss fight. The picture is the gauge.
+// Bottles: 3 bottles of water a day, told by one of fifteen 3D scenes, from a reactor core to a dragon egg. The picture is the gauge.
 const M = Modifier, P = ColorProvider, { Normal, SemiBold, Bold } = FontWeight, middle = Alignment.CenterVertically, center = Alignment.Center;
 const GOAL = 3, FILES = "https://raw.githubusercontent.com/aksheyw/water-widget/main/v2/";
 const same = c => P(c, c);   // the scenes are dark by day and by night
@@ -13,6 +13,11 @@ const LOOKS = {
   "Boss fight": { file: "boss", ground: same("#0C1226"), box: same("#19223F"), on: same("#3B9DFF"), off: same("#38435F"), ink: same("#FFFFFF"), soft: same("#C4CEE6"), pill: same("#FFFFFF"), onPill: same("#101A38"), words: ["Boss at 100%", "Boss at 67%", "Boss at 33%", "You win"] },
   "Insert water": { file: "arcade", ground: same("#0C0722"), box: same("#1C1340"), on: same("#19C8FF"), off: same("#40336E"), ink: same("#FFFFFF"), soft: same("#CBC0EE"), pill: same("#FFFFFF"), onPill: same("#1A0E3F"), words: ["Insert water", "1 up", "Combo x2", "High score"] },
   "Golden hour": { file: "sunset", ground: same("#190D3C"), box: same("#2C1B5C"), on: same("#FF8A5C"), off: same("#4B3A7E"), ink: same("#FFFFFF"), soft: same("#DCCBF2"), pill: same("#FFF0C8"), onPill: same("#3A1240"), words: ["Dry spell", "Sun's up", "Golden hour", "Total glow"], start: true },
+  "Dragon egg": { file: "egg", ground: same("#0E0D20"), box: same("#1E1C38"), on: same("#35D6C0"), off: same("#3B3960"), ink: same("#FFFFFF"), soft: same("#CFCBE8"), pill: same("#FFF1CF"), onPill: same("#2A1236"), words: ["Cold egg", "First crack", "Who's there?", "Hello you"], start: true },
+  "Living book": { file: "tale", ground: same("#07131F"), box: same("#10273A"), on: same("#2FB4FF"), off: same("#294459"), ink: same("#FFFFFF"), soft: same("#BFD8E8"), pill: same("#D6F6FF"), onPill: same("#062B45"), words: ["Closed book", "Page one", "Plot twist", "Happy ending"], start: true },
+  "Potion shelf": { file: "brew", ground: same("#140E16"), box: same("#2A1D2E"), on: same("#C06BFF"), off: same("#4B3A52"), ink: same("#FFFFFF"), soft: same("#DCCFE2"), pill: same("#FFF1CF"), onPill: same("#33163F"), words: ["Empty shelf", "First brew", "Double dose", "Full power"], start: true },
+  "Crystal ball": { file: "orb", ground: same("#120A22"), box: same("#25173F"), on: same("#FF6FB4"), off: same("#443463"), ink: same("#FFFFFF"), soft: same("#D8CBEE"), pill: same("#FFEBD0"), onPill: same("#331048"), words: ["Thirst ahead", "Mist lifts", "Nearly clear", "Bright future"], start: true },
+  "Locked case": { file: "case", ground: same("#17110D"), box: same("#2B211A"), on: same("#4FD8FF"), off: same("#4D4037"), ink: same("#FFFFFF"), soft: same("#DDD0C4"), pill: same("#FFE9C8"), onPill: same("#33210F"), words: ["Under cover", "One cracked", "Two cracked", "Case open"], start: true },
 };
 const NAMES = Object.keys(LOOKS), MIX = "New one each day";
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([k, s]) => [k, s.default]));

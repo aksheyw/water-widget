@@ -41,10 +41,11 @@ public class Main extends Activity {
     int n = Math.min(Water.GOAL, Water.on(this, LocalDate.now()));
     int high = Math.round((getResources().getDisplayMetrics().widthPixels - px(52)) / 2 / 1.585f); // the shape of the pictures, so that no word is cut
     LinearLayout row = null;
-    for (int i = 0, k = 0; i < Water.FILES.length; i++) {
+    int cards = 0;
+    for (int i = 0; i < Water.FILES.length; i++) {
       if (i == Water.MIX) continue;
       final int pick = i;
-      if (k % 2 == 0) { row = new LinearLayout(this); col.addView(row, at(full, wrap, 16)); }
+      if (cards % 2 == 0) { row = new LinearLayout(this); col.addView(row, at(full, wrap, 16)); }
       LinearLayout cell = new LinearLayout(this);
       cell.setOrientation(LinearLayout.VERTICAL);
       FrameLayout card = new FrameLayout(this);
@@ -60,9 +61,14 @@ public class Main extends Activity {
       cell.setContentDescription(Water.NAMES[i] + (now == i ? ", chosen" : ""));
       cell.setOnClickListener(v -> choose(pick));
       LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, wrap, 1);
-      if (k % 2 == 1) half.leftMargin = px(12);
+      if (cards % 2 == 1) half.leftMargin = px(12);
       row.addView(cell, half);
-      k++;
+      cards++;
+    }
+    if (cards % 2 == 1) { // an odd last card keeps the size of the others
+      LinearLayout.LayoutParams rest = new LinearLayout.LayoutParams(0, 1, 1);
+      rest.leftMargin = px(12);
+      row.addView(new View(this), rest);
     }
     col.addView(line((now == Water.MIX ? "✓ " : "") + "New one each day", now == Water.MIX, v -> choose(Water.MIX)), at(full, px(56), 20));
     Switch s = new Switch(this);
