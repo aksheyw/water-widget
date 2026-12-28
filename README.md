@@ -71,7 +71,7 @@ The first run also makes `own.jks`, your signing key. Keep it, because Android o
 
 The app never goes online. Its one permission lets it redraw the widget after a restart. Your count stays in the app's own storage, which Android may include in your phone's backup.
 
-**Tested so far** on a simulated Android 14 phone: adding the widget, plus, undo, changing the design, the midnight reset and updating from 1.0 to 2.0. The simulator was too slow to judge how smooth the animation is.
+**Tested so far** on a simulated Android 14 phone: adding the widget, plus, undo, changing the design, the midnight reset and updating from 1.0. The simulator was too slow to judge how smooth the animation is.
 
 </details>
 

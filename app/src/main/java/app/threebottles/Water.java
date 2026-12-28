@@ -74,7 +74,7 @@ public class Water extends AppWidgetProvider {
   /** A new day starts at zero. */
   static void midnight(Context c) {
     long at = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() + 2000;
-    c.getSystemService(AlarmManager.class).set(AlarmManager.RTC, at, tap(c, "day", 3));
+    c.getSystemService(AlarmManager.class).setWindow(AlarmManager.RTC, at, 10 * 60000L, tap(c, "day", 3));
   }
 
   @Override public void onReceive(Context c, Intent i) {
